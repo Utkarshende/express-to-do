@@ -1,8 +1,11 @@
 import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+dotenv.config();
 
 const app = express();
-
 app.use(express.json());//it is middleware to parse json data
+app.use(cors());
 
 const TODO_ITEMS = [
     {
@@ -22,6 +25,13 @@ const TODO_ITEMS = [
         createdAt:new Date().toISOString()
     }
 ];
+
+app.get("/health",(req, res)=>{
+res.json({
+    success:true,
+    message:"Server is healthy"
+})
+});
 
 app.get("/todos", (req, res) => {
     res.json({
@@ -155,6 +165,9 @@ app.get("/todos/search", (req, res) =>{
         message:"To-Do items filtered successfully"
     });
 })
-app.listen(3000, () => {
-    console.log('Server is running on port 3000');
+
+const PORT=process.env.PORT || 5003
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
